@@ -21,6 +21,7 @@ function Footer() {
             <a href="#about" className="hover:text-purple-400 transition">About</a>
             <a href="#skills" className="hover:text-purple-400 transition">Skills</a>
             <a href="#projects" className="hover:text-purple-400 transition">Projects</a>
+            <a href="#research" className="hover:text-purple-400 transition">Research</a>
             <a href="#contact" className="hover:text-purple-400 transition">Contact</a>
           </div>
 

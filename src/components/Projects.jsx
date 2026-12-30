@@ -1,55 +1,102 @@
+import { capstoneProject } from '../data/capstone'
+
+function ExternalLinkIcon() {
+  return (
+    <svg
+      className="w-4 h-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
+    </svg>
+  )
+}
+
+function DocumentIcon() {
+  return (
+    <svg
+      className="w-4 h-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="16" y1="13" x2="8" y2="13" />
+      <line x1="16" y1="17" x2="8" y2="17" />
+    </svg>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      className="w-4 h-4 text-violet-400 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  )
+}
 
 function Projects() {
-  const projects = [
+  const otherProjects = [
     {
-      number: "01",
-      title: "FurEver Paw Care",
-      category: "Web & Mobile Application",
+      number: '02',
+      title: 'Cemetery Management System',
+      category: 'Web-Based Application',
       description:
-        "A veterinary clinic management system designed to improve pet healthcare services through digital patient records, appointment scheduling, pet monitoring, telemedicine, and SMS notifications.",
-      technologies: ["React", "React Native", "Expo", "UI/UX Design"],
-      role: "Lead UI Developer",
-      gradient: "from-purple-600 to-pink-500",
+        'A cemetery management system designed to organize cemetery records, locate grave plots, manage announcements, and provide SMS notifications for residents.',
+      technologies: ['PHP', 'MySQL', 'HTML', 'CSS'],
+      role: 'Academic Project',
+      gradient: 'from-blue-600 to-purple-500',
     },
     {
-      number: "02",
-      title: "Cemetery Management System",
-      category: "Web-Based Application",
+      number: '03',
+      title: 'USTP Secure Voting System',
+      category: 'Web-Based Application',
       description:
-        "A cemetery management system designed to organize cemetery records, locate grave plots, manage announcements, and provide SMS notifications for residents.",
-      technologies: ["PHP", "MySQL", "HTML", "CSS"],
-      role: "Academic Project",
-      gradient: "from-blue-600 to-purple-500",
+        'A secure online voting system designed for student organizations, supporting voter authentication, election management, and reliable vote recording.',
+      technologies: ['PHP', 'MySQL', 'HTML', 'CSS'],
+      role: 'Academic Project',
+      gradient: 'from-cyan-600 to-blue-500',
     },
     {
-      number: "03",
-      title: "USTP Secure Voting System",
-      category: "Web-Based Application",
+      number: '04',
+      title: 'GainTrack',
+      category: 'Mobile Application',
       description:
-        "A secure online voting system designed for student organizations, supporting voter authentication, election management, and reliable vote recording.",
-      technologies: ["PHP", "MySQL", "HTML", "CSS"],
-      role: "Academic Project",
-      gradient: "from-cyan-600 to-blue-500",
+        'A fitness-related application concept focused on helping users organize and track their fitness activities and progress.',
+      technologies: ['React Native', 'Expo', 'JavaScript'],
+      role: 'Personal Project',
+      gradient: 'from-orange-500 to-red-500',
     },
     {
-      number: "04",
-      title: "GainTrack",
-      category: "Mobile Application",
+      number: '05',
+      title: 'ElectraPay',
+      category: 'Business & System Concept',
       description:
-        "A fitness-related application concept focused on helping users organize and track their fitness activities and progress.",
-      technologies: ["React Native", "Expo", "JavaScript"],
-      role: "Personal Project",
-      gradient: "from-orange-500 to-red-500",
-    },
-    {
-      number: "05",
-      title: "ElectraPay",
-      category: "Business & System Concept",
-      description:
-        "An online electricity bill payment concept designed to provide households with a convenient way to pay their electricity bills digitally.",
-      technologies: ["UI/UX Design", "System Analysis", "Research"],
-      role: "Academic Business Concept",
-      gradient: "from-yellow-500 to-orange-500",
+        'An online electricity bill payment concept designed to provide households with a convenient way to pay their electricity bills digitally.',
+      technologies: ['UI/UX Design', 'System Analysis', 'Research'],
+      role: 'Academic Business Concept',
+      gradient: 'from-yellow-500 to-orange-500',
     },
   ]
 
@@ -76,9 +123,137 @@ function Projects() {
           </p>
         </div>
 
-        {/* PROJECT CARDS */}
+        {/* FEATURED CAPSTONE SPOTLIGHT */}
+        <article className="relative mb-14 bg-zinc-900/70 border border-violet-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-violet-950/25">
+          {/* Top Accent Bar */}
+          <div className="h-1.5 w-full bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500"></div>
+
+          {/* Ambient Violet Glow */}
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-violet-600/10 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div className="relative p-7 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* LEFT COLUMN - OVERVIEW, ROLE & ACTIONS */}
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/35 text-violet-300 text-xs font-semibold tracking-wider uppercase">
+                    {capstoneProject.badge}
+                  </span>
+
+                  <span className="px-3 py-1 rounded-full bg-zinc-800/90 border border-zinc-700 text-zinc-300 text-xs font-medium">
+                    {capstoneProject.category}
+                  </span>
+                </div>
+
+                <span className="text-violet-400 text-sm font-semibold tracking-wider">
+                  {capstoneProject.number}
+                </span>
+              </div>
+
+              <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
+                {capstoneProject.title}
+              </h3>
+
+              <p className="text-violet-300/90 text-sm md:text-base mt-2.5 leading-relaxed">
+                {capstoneProject.subtitle}
+              </p>
+
+              <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-4">
+                {capstoneProject.description}
+              </p>
+
+              {/* ROLE CALLOUT */}
+              <div className="mt-5 px-4 py-3 rounded-xl bg-zinc-950/70 border border-zinc-800 text-sm">
+                <span className="text-zinc-500 font-medium">Role: </span>
+                <span className="text-zinc-200 font-medium">
+                  {capstoneProject.role}
+                </span>
+              </div>
+
+              {/* TECHNOLOGIES */}
+              <div className="flex flex-wrap gap-2 mt-5">
+                {capstoneProject.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="px-3 py-1.5 rounded-lg bg-zinc-800 text-purple-300 text-xs border border-zinc-700"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+
+              {/* ACTION LINKS */}
+              <div className="flex flex-wrap gap-3 mt-7">
+                <a
+                  href={capstoneProject.links.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium transition"
+                >
+                  <span>Live Website</span>
+                  <ExternalLinkIcon />
+                </a>
+
+                <a
+                  href={capstoneProject.links.adminDashboard}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700/90 border border-zinc-700 hover:border-violet-500/50 text-zinc-100 text-sm font-medium transition"
+                >
+                  <span>Admin Dashboard</span>
+                  <ExternalLinkIcon />
+                </a>
+
+                <a
+                  href="#research"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-violet-500/40 hover:border-violet-400 hover:bg-violet-500/10 text-violet-300 text-sm font-medium transition"
+                >
+                  <DocumentIcon />
+                  <span>Research Paper</span>
+                </a>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN - MAIN FEATURES */}
+            <div className="lg:col-span-5 bg-zinc-950/70 border border-zinc-800 rounded-xl p-6">
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <p className="text-violet-400 text-xs font-semibold tracking-[0.2em] uppercase">
+                  Main Features
+                </p>
+                <span className="text-zinc-500 text-xs">
+                  {capstoneProject.features.length} Core Modules
+                </span>
+              </div>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                {capstoneProject.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg bg-zinc-900/90 border border-zinc-800/90 text-zinc-200 text-sm"
+                  >
+                    <CheckIcon />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        {/* OTHER PROJECTS SUBHEADER */}
+        <div className="flex items-center gap-4 mb-8">
+          <h3 className="text-sm font-semibold tracking-[0.2em] uppercase text-zinc-400">
+            Other Academic & Personal Projects
+          </h3>
+          <div className="h-px flex-1 bg-zinc-800"></div>
+        </div>
+
+        {/* PROJECT CARDS (2x2 GRID) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {projects.map((project) => (
+          {otherProjects.map((project) => (
             <div
               key={project.number}
               className="group bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden hover:border-purple-500/50 hover:-translate-y-1 transition duration-300"
