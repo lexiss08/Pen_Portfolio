@@ -66,6 +66,9 @@ function Research() {
   const hasExternalLinks =
     Array.isArray(researchPaper.externalLinks) &&
     researchPaper.externalLinks.length > 0
+  const hasIndexedLinks =
+    Array.isArray(researchPaper.indexedLinks) &&
+    researchPaper.indexedLinks.length > 0
   const hasPdf = Boolean(researchPaper.pdfPath)
 
   const abstractText = researchPaper.abstract?.trim() || ''
@@ -74,16 +77,6 @@ function Research() {
     isLongAbstract && !expandAbstract
       ? `${abstractText.slice(0, 520).trimEnd()}...`
       : abstractText
-
-  const metadataRows = [
-    ...researchPaper.details,
-    ...(researchPaper.academicYear
-      ? [{ label: 'Academic Year', value: researchPaper.academicYear }]
-      : []),
-    ...(researchPaper.adviser
-      ? [{ label: 'Research Adviser', value: researchPaper.adviser }]
-      : []),
-  ]
 
   return (
     <section
@@ -103,7 +96,7 @@ function Research() {
           </h2>
 
           <p className="text-zinc-400 mt-5 max-w-2xl mx-auto">
-            Academic documentation and research study supporting the{' '}
+            Published research paper and documentation supporting the{' '}
             {researchPaper.associatedSystem} veterinary clinic management
             system.
           </p>
@@ -187,7 +180,7 @@ function Research() {
                 {researchPaper.keywords.length > 0 && (
                   <div>
                     <p className="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-500 mb-3">
-                      Keywords & Focus Areas
+                      Keywords
                     </p>
 
                     <div className="flex flex-wrap gap-2">
@@ -203,51 +196,25 @@ function Research() {
                   </div>
                 )}
 
-                {/* PAPER ACCESS: EXTERNAL LINKS & PDF VIEW/DOWNLOAD */}
+                {/* PAPER ACCESS: PDF PREVIEW/DOWNLOAD & PUBLISHED LINKS */}
                 <div className="bg-zinc-950/70 border border-zinc-800 rounded-xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h4 className="text-sm font-semibold tracking-[0.2em] uppercase text-violet-400">
-                      Paper Access & Document
+                      Paper Access & Downloads
                     </h4>
-                    <span className="text-xs text-zinc-500">
-                      {hasExternalLinks || hasPdf
-                        ? 'Available'
-                        : 'Link & PDF Ready to Attach'}
+                    <span className="text-xs text-violet-300/90">
+                      Open Access PDF Available
                     </span>
                   </div>
 
+                  {/* PRIMARY PDF & JOURNAL ACTIONS */}
                   <div className="flex flex-wrap gap-3">
-                    {/* EXTERNAL PUBLISHED / ARCHIVE PAPER LINKS */}
-                    {hasExternalLinks &&
-                      researchPaper.externalLinks.map((item) => (
-                        <a
-                          key={item.url}
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium transition"
-                        >
-                          <span>{item.label}</span>
-                          {item.source && (
-                            <span className="text-violet-200 text-xs">
-                              ({item.source})
-                            </span>
-                          )}
-                          <ExternalLinkIcon />
-                        </a>
-                      ))}
-
-                    {/* LOCAL PDF VIEW & DOWNLOAD CONTROLS */}
                     {hasPdf && (
                       <>
                         <button
                           type="button"
                           onClick={() => setShowPdfPreview((prev) => !prev)}
-                          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
-                            hasExternalLinks
-                              ? 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-violet-500/50 text-zinc-100'
-                              : 'bg-violet-600 hover:bg-violet-700 text-white'
-                          }`}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium transition cursor-pointer"
                         >
                           <DocumentIcon />
                           <span>
@@ -256,16 +223,6 @@ function Research() {
                               : 'Preview PDF'}
                           </span>
                         </button>
-
-                        <a
-                          href={researchPaper.pdfPath}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-violet-500/50 text-zinc-100 text-sm font-medium transition"
-                        >
-                          <span>Open PDF</span>
-                          <ExternalLinkIcon />
-                        </a>
 
                         <a
                           href={researchPaper.pdfPath}
@@ -278,36 +235,55 @@ function Research() {
                       </>
                     )}
 
-                    {/* HONEST NON-BROKEN STATE WHEN LINK / PDF NOT YET ATTACHED */}
-                    {!hasExternalLinks && !hasPdf && (
-                      <>
-                        <span
-                          aria-disabled="true"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-800/60 border border-zinc-700/80 text-zinc-400 text-sm font-medium cursor-not-allowed"
-                        >
-                          <DocumentIcon />
-                          <span>Research Paper Link / PDF Coming Soon</span>
-                        </span>
-
+                    {hasExternalLinks &&
+                      researchPaper.externalLinks.map((item) => (
                         <a
-                          href={capstoneProject.links.website}
+                          key={item.url}
+                          href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-violet-500/40 hover:border-violet-400 hover:bg-violet-500/10 text-violet-300 text-sm font-medium transition"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-violet-500/50 text-zinc-100 text-sm font-medium transition"
                         >
-                          <span>Explore Live System</span>
+                          <span>{item.label}</span>
                           <ExternalLinkIcon />
                         </a>
-                      </>
+                      ))}
+
+                    {!hasExternalLinks && !hasPdf && (
+                      <a
+                        href={capstoneProject.links.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-violet-500/40 hover:border-violet-400 hover:bg-violet-500/10 text-violet-300 text-sm font-medium transition"
+                      >
+                        <span>Explore Live System</span>
+                        <ExternalLinkIcon />
+                      </a>
                     )}
                   </div>
 
-                  {!hasExternalLinks && !hasPdf && (
-                    <p className="text-zinc-500 text-xs mt-4">
-                      Direct research copy links and PDF view/download controls
-                      will activate automatically once the official paper link
-                      or PDF file is attached.
-                    </p>
+                  {/* INDEXED & REPOSITORY LINKS */}
+                  {hasIndexedLinks && (
+                    <div className="mt-5 pt-5 border-t border-zinc-800/80">
+                      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-zinc-500 mb-3">
+                        Indexed & Repository Copies
+                      </p>
+
+                      <div className="flex flex-wrap gap-2.5">
+                        {researchPaper.indexedLinks.map((repo) => (
+                          <a
+                            key={repo.url}
+                            href={repo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-violet-500/10 border border-zinc-800 hover:border-violet-500/40 text-zinc-300 hover:text-violet-300 text-xs font-medium transition"
+                          >
+                            <span>{repo.label}</span>
+                            <ExternalLinkIcon />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
@@ -320,7 +296,7 @@ function Research() {
                     Authors
                   </h4>
 
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5">
                     {researchPaper.authors.map((author) => (
                       <li
                         key={author.name}
@@ -334,7 +310,13 @@ function Research() {
                           {author.name}
                         </p>
                         {author.role && (
-                          <p className="text-xs text-violet-300 mt-0.5">
+                          <p
+                            className={`text-xs mt-0.5 ${
+                              author.highlight
+                                ? 'text-violet-300'
+                                : 'text-zinc-500'
+                            }`}
+                          >
                             {author.role}
                           </p>
                         )}
@@ -343,14 +325,14 @@ function Research() {
                   </ul>
                 </div>
 
-                {/* RESEARCH DETAILS */}
+                {/* PUBLICATION & RESEARCH DETAILS */}
                 <div className="bg-zinc-950/70 border border-zinc-800 rounded-xl p-6">
                   <h4 className="text-sm font-semibold tracking-[0.2em] uppercase text-violet-400 mb-4">
-                    Research Details
+                    Publication Details
                   </h4>
 
-                  <dl className="space-y-4">
-                    {metadataRows.map((item) => (
+                  <dl className="space-y-3.5">
+                    {researchPaper.details.map((item) => (
                       <div
                         key={item.label}
                         className="pb-3 border-b border-zinc-800/80 last:border-b-0 last:pb-0"
@@ -358,8 +340,19 @@ function Research() {
                         <dt className="text-xs uppercase tracking-wider text-zinc-500">
                           {item.label}
                         </dt>
-                        <dd className="text-sm text-zinc-200 mt-1 leading-relaxed">
-                          {item.value}
+                        <dd className="text-sm text-zinc-200 mt-1 leading-relaxed break-words">
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-violet-400 hover:text-violet-300 underline decoration-violet-500/40 underline-offset-4 transition"
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            item.value
+                          )}
                         </dd>
                       </div>
                     ))}
