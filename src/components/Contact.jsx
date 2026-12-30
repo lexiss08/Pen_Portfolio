@@ -1,22 +1,21 @@
-
 function Contact() {
   const contactDetails = [
     {
-      label: "Email",
-      value: "alexiskatepensona@gmail.com",
-      icon: "✉",
-      link: "alexiskatepensona@gmail.com",
+      label: 'Email',
+      value: 'alexiskatepensona@gmail.com',
+      icon: '✉',
+      link: 'mailto:alexiskatepensona@gmail.com',
     },
     {
-      label: "GitHub",
-      value: "github.com/your-username",
-      icon: "⌘",
-      link: "https://github.com/your-username",
+      label: 'GitHub',
+      value: 'github.com/your-username',
+      icon: '⌘',
+      link: 'https://github.com/your-username',
     },
     {
-      label: "Location",
-      value: "Balingasag, Misamis Oriental",
-      icon: "⌖",
+      label: 'Location',
+      value: 'Balingasag, Misamis Oriental',
+      icon: '⌖',
       link: null,
     },
   ]
@@ -24,22 +23,22 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="bg-zinc-950 px-6 md:px-12 lg:px-20 py-24"
+      className="bg-[#FAF9FC] dark:bg-zinc-950 px-6 md:px-10 py-24 transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
 
         {/* SECTION HEADER */}
         <div className="text-center mb-16">
-          <p className="text-purple-400 text-sm font-semibold tracking-[0.25em] mb-3">
-            LET'S CONNECT
+          <p className="text-[#7F22FE] dark:text-purple-400 text-sm font-semibold tracking-[0.25em] mb-3">
+            LET&apos;S CONNECT
           </p>
 
-          <h2 className="text-3xl md:text-5xl font-bold text-white">
-            Get In <span className="text-purple-400">Touch</span>
+          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-white">
+            Get In <span className="text-[#7F22FE] dark:text-purple-400">Touch</span>
           </h2>
 
-          <p className="text-zinc-400 mt-5 max-w-2xl mx-auto">
-            I'm open to internship opportunities, collaborations, and
+          <p className="text-zinc-600 dark:text-zinc-400 mt-5 max-w-2xl mx-auto">
+            I&apos;m open to internship opportunities, collaborations, and
             conversations about design and development. Feel free to reach out!
           </p>
         </div>
@@ -48,12 +47,12 @@ function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
           {/* LEFT SIDE */}
-          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-8 md:p-10">
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Let's work together.
+          <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 md:p-10 shadow-sm dark:shadow-none">
+            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">
+              Let&apos;s work together.
             </h3>
 
-            <p className="text-zinc-400 leading-relaxed mb-8">
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
               Whether you have an opportunity, a project idea, or simply want
               to connect, I would be happy to hear from you.
             </p>
@@ -61,7 +60,7 @@ function Contact() {
             <div className="space-y-6">
               {contactDetails.map((contact) => (
                 <div key={contact.label} className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl">
+                  <div className="w-12 h-12 rounded-xl bg-[#7F22FE]/10 dark:bg-purple-500/10 border border-[#7F22FE]/20 dark:border-purple-500/20 flex items-center justify-center text-[#7F22FE] dark:text-purple-400 text-xl">
                     {contact.icon}
                   </div>
 
@@ -71,14 +70,14 @@ function Contact() {
                     {contact.link ? (
                       <a
                         href={contact.link}
-                        target={contact.label === "GitHub" ? "_blank" : undefined}
-                        rel={contact.label === "GitHub" ? "noreferrer" : undefined}
-                        className="text-white hover:text-purple-400 transition break-all"
+                        target={contact.label === 'GitHub' ? '_blank' : undefined}
+                        rel={contact.label === 'GitHub' ? 'noreferrer' : undefined}
+                        className="text-zinc-900 dark:text-white hover:text-[#7F22FE] dark:hover:text-purple-400 transition break-all"
                       >
                         {contact.value}
                       </a>
                     ) : (
-                      <p className="text-white">{contact.value}</p>
+                      <p className="text-zinc-900 dark:text-white">{contact.value}</p>
                     )}
                   </div>
                 </div>
@@ -87,27 +86,27 @@ function Contact() {
           </div>
 
           {/* RIGHT SIDE */}
-          <div className="relative bg-gradient-to-br from-purple-600/20 via-zinc-900 to-pink-500/10 border border-zinc-800 rounded-2xl p-8 md:p-10 flex flex-col justify-center overflow-hidden">
-            <div className="absolute w-48 h-48 bg-purple-500/10 rounded-full blur-3xl -top-10 -right-10"></div>
+          <div className="relative bg-gradient-to-br from-[#7F22FE]/10 via-white to-pink-500/10 dark:from-purple-600/20 dark:via-zinc-900 dark:to-pink-500/10 border border-violet-200 dark:border-zinc-800 rounded-2xl p-8 md:p-10 flex flex-col justify-center overflow-hidden shadow-sm dark:shadow-none">
+            <div className="absolute w-48 h-48 bg-[#7F22FE]/10 dark:bg-purple-500/10 rounded-full blur-3xl -top-10 -right-10"></div>
 
             <div className="relative">
-              <p className="text-purple-400 font-semibold text-sm tracking-widest mb-4">
+              <p className="text-[#7F22FE] dark:text-purple-400 font-semibold text-sm tracking-widest mb-4">
                 CURRENTLY LOOKING FOR
               </p>
 
-              <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-5">
-                Internship & OJT Opportunities
+              <h3 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white leading-tight mb-5">
+                Internship &amp; OJT Opportunities
               </h3>
 
-              <p className="text-zinc-400 leading-relaxed mb-8">
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
                 Interested in opportunities related to UI/UX Design,
                 Front-End Development, and Quality Assurance where I can
                 continue learning and contribute my skills.
               </p>
 
               <a
-                href="mailto:your-email@gmail.com"
-                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold hover:scale-105 transition duration-300"
+                href="mailto:alexiskatepensona@gmail.com"
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#7F22FE] to-pink-500 text-white font-semibold hover:scale-105 transition duration-300"
               >
                 Email Me <span>→</span>
               </a>

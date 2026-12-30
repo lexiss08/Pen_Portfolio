@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -8,11 +8,29 @@ import Research from './components/Research'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-
 function App() {
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'dark'
+    return localStorage.getItem('portfolio-theme') || 'dark'
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
   return (
-    <div className="bg-zinc-950 text-white min-h-screen">
-      <Navbar />
+    <div className="bg-[#FAF9FC] text-zinc-900 dark:bg-[#09090B] dark:text-white min-h-screen transition-colors duration-300">
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Hero />
       <About />
       <Skills />
