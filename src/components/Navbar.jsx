@@ -1,53 +1,45 @@
-
 import { useState } from 'react'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
+    { name: 'Work', href: '#projects' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Research', href: '#research' },
+    { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' },
   ]
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#160F1F]/95 backdrop-blur-md border-b border-[#D8BC8A]/15 font-[Arial,Helvetica,sans-serif] not-italic">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-6 flex justify-between items-center">
 
         {/* LOGO */}
-        <a href="#home" className="text-xl font-bold">
-          <span className="text-violet-500">ALEXIS</span>
-          <span className="text-white">.DEV</span>
+        <a
+          href="#home"
+          className="text-2xl font-bold tracking-wide text-[#D8BC8A] hover:opacity-90 transition"
+        >
+          Alexis
         </a>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <div className="hidden md:flex items-center gap-10 text-sm font-medium tracking-wide text-[#F1E9E4]/85">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="hover:text-violet-400 transition"
+              className="hover:text-[#D8BC8A] transition"
             >
               {link.name}
             </a>
           ))}
         </div>
 
-        {/* DESKTOP BUTTON */}
-        <a
-          href="#contact"
-          className="hidden md:inline-block px-5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm transition"
-        >
-          Let's Talk
-        </a>
-
         {/* MOBILE MENU BUTTON */}
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white text-2xl focus:outline-none"
+          className="md:hidden text-[#D8BC8A] text-2xl focus:outline-none cursor-pointer"
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
         >
@@ -57,26 +49,18 @@ function Navbar() {
 
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="md:hidden bg-zinc-950 border-t border-zinc-800 px-6 py-5">
-          <div className="flex flex-col gap-5 text-sm text-zinc-300">
+        <div className="md:hidden bg-[#160F1F] border-t border-[#D8BC8A]/15 px-6 py-6">
+          <div className="flex flex-col gap-5 text-sm font-medium tracking-wide text-[#F1E9E4]">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="hover:text-violet-400 transition"
+                className="hover:text-[#D8BC8A] transition"
               >
                 {link.name}
               </a>
             ))}
-
-            <a
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-              className="bg-violet-600 hover:bg-violet-700 text-white text-center py-3 rounded-lg transition"
-            >
-              Let's Talk
-            </a>
           </div>
         </div>
       )}
