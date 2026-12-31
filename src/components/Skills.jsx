@@ -25,43 +25,45 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="bg-[#FAF9FC] dark:bg-zinc-950 px-6 md:px-10 py-24 transition-colors duration-300"
+      className="bg-[#FAF9FC] dark:bg-[#09090B] border-t border-zinc-200/70 dark:border-[#2A2A30]/70 px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
     >
       <div className="max-w-[1400px] mx-auto">
 
-        <div className="text-center mb-16">
-          <p className="text-[#7F22FE] dark:text-purple-400 text-sm font-semibold tracking-[0.25em] mb-3">
+        {/* CENTERED SECTION HEADER */}
+        <div className="text-center mb-10">
+          <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
             WHAT I WORK WITH
           </p>
 
-          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-white">
-            My <span className="text-[#7F22FE] dark:text-purple-400">Skills</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
+            My <span className="text-[#7F22FE] dark:text-[#8E51FF]">Skills</span>
           </h2>
 
-          <p className="text-zinc-600 dark:text-zinc-400 mt-5 max-w-2xl mx-auto">
+          <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm md:text-base mt-3 max-w-2xl mx-auto">
             Technologies and tools I use in designing, developing, and
             improving digital experiences.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {/* TWO-COLUMN COMPACT CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {skillGroups.map((group) => (
             <div
               key={group.title}
-              className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-7 shadow-sm dark:shadow-none hover:border-[#7F22FE]/50 dark:hover:border-purple-500/50 hover:-translate-y-1 transition duration-300"
+              className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-6 hover:border-[#7F22FE]/50 dark:hover:border-[#8E51FF]/50 transition"
             >
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-3xl">{group.icon}</span>
-                <h3 className="text-xl font-semibold text-zinc-900 dark:text-white">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-2xl">{group.icon}</span>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-[#FFFFFF]">
                   {group.title}
                 </h3>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-4 py-2 rounded-lg bg-[#F5F2FB] dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm border border-violet-200/70 dark:border-zinc-700 hover:bg-[#7F22FE]/10 dark:hover:bg-purple-500/10 hover:text-[#7F22FE] dark:hover:text-purple-300 hover:border-[#7F22FE]/40 dark:hover:border-purple-500/40 transition"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F5F2FB] dark:bg-[#09090B] text-zinc-700 dark:text-[#9F9FA9] text-xs font-medium border border-violet-200/80 dark:border-[#2A2A30] hover:border-[#7F22FE]/50 dark:hover:border-[#8E51FF]/60 hover:text-[#7F22FE] dark:hover:text-[#FFFFFF] transition"
                   >
                     {skill}
                   </span>

@@ -57,8 +57,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
   const isDark = theme === 'dark'
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#FAF9FC]/90 dark:bg-[#09090B]/90 backdrop-blur-lg border-b border-zinc-200/80 dark:border-white/10 font-[Arial,Helvetica,sans-serif] not-italic transition-colors duration-300">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between gap-6">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#FAF9FC]/90 dark:bg-[#09090B]/90 backdrop-blur-lg border-b border-zinc-200/80 dark:border-[#2A2A30] transition-colors duration-300">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-4 flex items-center justify-between gap-6">
 
         {/* LOGO */}
         <a href="#home" className="text-xl font-bold tracking-wide shrink-0">
@@ -86,14 +86,14 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-[#F1E9E4] hover:border-[#7F22FE] dark:hover:border-[#8E51FF] hover:text-[#7F22FE] dark:hover:text-[#8E51FF] flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-zinc-300 dark:border-[#2A2A30] bg-white dark:bg-[#151518] text-zinc-700 dark:text-[#FFFFFF] hover:border-[#7F22FE] dark:hover:border-[#8E51FF] hover:text-[#7F22FE] dark:hover:text-[#8E51FF] flex items-center justify-center transition cursor-pointer"
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
 
           <a
             href="#contact"
-            className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] text-sm font-semibold transition"
+            className="inline-flex items-center justify-center px-5 py-2 rounded-lg bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] text-sm font-semibold transition"
           >
             Let&apos;s Talk
           </a>
@@ -105,7 +105,7 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-9 h-9 rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-[#FFFFFF] flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-zinc-300 dark:border-[#2A2A30] bg-white dark:bg-[#151518] text-zinc-700 dark:text-[#FFFFFF] flex items-center justify-center transition cursor-pointer"
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -124,8 +124,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
 
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="md:hidden bg-[#FAF9FC] dark:bg-[#09090B] border-t border-zinc-200 dark:border-white/10 px-6 py-6 transition-colors duration-300">
-          <div className="flex flex-col gap-5 text-sm font-medium text-zinc-700 dark:text-[#9F9FA9]">
+        <div className="md:hidden bg-[#FAF9FC] dark:bg-[#09090B] border-t border-zinc-200 dark:border-[#2A2A30] px-6 py-5 transition-colors duration-300">
+          <div className="flex flex-col gap-4 text-sm font-medium text-zinc-700 dark:text-[#9F9FA9]">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -140,7 +140,7 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] font-semibold text-center py-3 rounded-lg transition mt-1"
+              className="bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] font-semibold text-center py-2.5 rounded-lg transition mt-1"
             >
               Let&apos;s Talk
             </a>
