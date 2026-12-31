@@ -74,6 +74,22 @@ function Projects() {
       technologies: ['PHP', 'MySQL', 'HTML', 'CSS'],
       role: 'Academic Project',
     },
+    {
+      title: 'GainTrack',
+      category: 'Mobile Application',
+      description:
+        'A fitness-related application concept focused on helping users organize and track their fitness activities and progress.',
+      technologies: ['React Native', 'Expo', 'JavaScript'],
+      role: 'Personal Project',
+    },
+    {
+      title: 'ElectraPay',
+      category: 'Business & System Concept',
+      description:
+        'An online electricity bill payment concept designed to provide households with a convenient way to pay their electricity bills digitally.',
+      technologies: ['UI/UX Design', 'System Analysis', 'Research'],
+      role: 'Academic Business Concept',
+    },
   ]
 
   return (
