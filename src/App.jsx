@@ -30,7 +30,7 @@ function App() {
   }
 
   return (
-    <div className="bg-[#F4F6FA] text-[#0E1626] dark:bg-[#05070D] dark:text-[#EEF2F8] font-[Arial,Helvetica,sans-serif] not-italic min-h-screen overflow-x-hidden transition-colors duration-300">
+    <div className="bg-[var(--bg)] text-[var(--text)] font-[Arial,Helvetica,sans-serif] not-italic min-h-screen overflow-x-hidden transition-colors duration-300">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Hero />
       <About />

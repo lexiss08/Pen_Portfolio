@@ -97,8 +97,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
   const isDark = theme === 'dark'
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#F4F6FA]/92 dark:bg-[#05070D]/92 backdrop-blur-lg border-b border-[#D3DBE7] dark:border-[#22304A] transition-colors duration-300">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-4 flex items-center justify-between gap-6">
+    <header className="sticky top-0 left-0 w-full z-50 bg-[var(--bg)]/95 backdrop-blur-lg border-b border-[var(--border)] transition-colors duration-300">
+      <nav className="max-w-[1400px] mx-auto px-6 md:px-10 py-4 flex items-center justify-between gap-6">
 
         {/* LOGO */}
         <a
@@ -106,8 +106,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
           onClick={() => setActiveSection('home')}
           className="text-xl font-bold tracking-wide shrink-0"
         >
-          <span className="text-[#1C4FC9] dark:text-[#7FB2FF]">ALEXIS</span>
-          <span className="text-[#0E1626] dark:text-[#EEF2F8]">.DEV</span>
+          <span className="text-[var(--highlight)]">ALEXIS</span>
+          <span className="text-[var(--text)]">.DEV</span>
         </a>
 
         {/* DESKTOP NAVIGATION (CENTERED, 16px, ACTIVE SECTION HIGHLIGHT) */}
@@ -122,8 +122,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-1 transition ${
                   isActive
-                    ? 'text-[#1C4FC9] dark:text-[#7FB2FF] font-semibold after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#1C4FC9] dark:after:bg-[#7FB2FF]'
-                    : 'text-[#0E1626]/85 dark:text-[#EEF2F8]/85 hover:text-[#1C4FC9] dark:hover:text-[#7FB2FF]'
+                    ? 'text-[var(--highlight)] font-semibold after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--highlight)]'
+                    : 'text-[var(--text)]/85 hover:text-[var(--highlight)]'
                 }`}
               >
                 {link.name}
@@ -139,7 +139,7 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 rounded-lg border border-[#D3DBE7] dark:border-[#22304A] bg-[#FFFFFF] dark:bg-[#0B111D] text-[#0E1626] dark:text-[#EEF2F8] hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] hover:text-[#1C4FC9] dark:hover:text-[#7FB2FF] flex items-center justify-center transition cursor-pointer"
+            className="w-10 h-10 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--highlight)] hover:text-[var(--highlight)] flex items-center justify-center transition cursor-pointer"
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -147,7 +147,7 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
           <a
             href="#contact"
             onClick={() => setActiveSection('contact')}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#2459E0] hover:bg-[#1C4FC9] text-[#FFFFFF] text-sm font-semibold transition"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-sm font-semibold transition"
           >
             Let&apos;s Talk
           </a>
@@ -159,7 +159,7 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-9 h-9 rounded-lg border border-[#D3DBE7] dark:border-[#22304A] bg-[#FFFFFF] dark:bg-[#0B111D] text-[#0E1626] dark:text-[#EEF2F8] flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--text)] flex items-center justify-center transition cursor-pointer"
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -167,18 +167,18 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-[#0E1626] dark:text-[#EEF2F8] text-2xl focus:outline-none cursor-pointer px-1"
+            className="text-[var(--text)] text-2xl focus:outline-none cursor-pointer px-1"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
             {menuOpen ? '✕' : '☰'}
           </button>
         </div>
-      </div>
+      </nav>
 
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="md:hidden bg-[#F4F6FA] dark:bg-[#05070D] border-t border-[#D3DBE7] dark:border-[#22304A] px-6 py-5 transition-colors duration-300">
+        <div className="md:hidden bg-[var(--bg)] border-t border-[var(--border)] px-6 py-5 transition-colors duration-300">
           <div className="flex flex-col gap-4 text-[16px] font-medium">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id
@@ -193,8 +193,8 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
                   aria-current={isActive ? 'page' : undefined}
                   className={
                     isActive
-                      ? 'text-[#1C4FC9] dark:text-[#7FB2FF] font-semibold'
-                      : 'text-[#0E1626]/85 dark:text-[#EEF2F8]/85 hover:text-[#1C4FC9] dark:hover:text-[#7FB2FF] transition'
+                      ? 'text-[var(--highlight)] font-semibold'
+                      : 'text-[var(--text)]/85 hover:text-[var(--highlight)] transition'
                   }
                 >
                   {link.name}
@@ -208,14 +208,14 @@ function Navbar({ theme = 'dark', onToggleTheme }) {
                 setActiveSection('contact')
                 setMenuOpen(false)
               }}
-              className="bg-[#2459E0] hover:bg-[#1C4FC9] text-[#FFFFFF] font-semibold text-center py-2.5 rounded-lg transition mt-1"
+              className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-semibold text-center py-2.5 rounded-lg transition mt-1"
             >
               Let&apos;s Talk
             </a>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   )
 }
 
