@@ -25,21 +25,21 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="bg-[#FAF9FC] dark:bg-[#09090B] border-t border-zinc-200/70 dark:border-[#2A2A30]/70 px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
+      className="bg-[#F4F6FA] dark:bg-[#05070D] border-t border-[#D3DBE7] dark:border-[#22304A] px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
     >
       <div className="max-w-[1400px] mx-auto">
 
         {/* CENTERED SECTION HEADER */}
         <div className="text-center mb-10">
-          <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
+          <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
             WHAT I WORK WITH
           </p>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
-            My <span className="text-[#7F22FE] dark:text-[#8E51FF]">Skills</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0E1626] dark:text-[#EEF2F8]">
+            My <span className="inline-block heading-gradient">Skills</span>
           </h2>
 
-          <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm md:text-base mt-3 max-w-2xl mx-auto">
+          <p className="text-[#51607A] dark:text-[#93A1B8] text-sm md:text-base mt-3 max-w-2xl mx-auto">
             Technologies and tools I use in designing, developing, and
             improving digital experiences.
           </p>
@@ -50,11 +50,11 @@ function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.title}
-              className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-6 hover:border-[#7F22FE]/50 dark:hover:border-[#8E51FF]/50 transition"
+              className="bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] rounded-xl p-6 hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] transition"
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-2xl">{group.icon}</span>
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-[#FFFFFF]">
+                <h3 className="text-lg font-bold text-[#0E1626] dark:text-[#EEF2F8]">
                   {group.title}
                 </h3>
               </div>
@@ -63,7 +63,7 @@ function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3.5 py-1.5 rounded-full bg-[#F5F2FB] dark:bg-[#09090B] text-zinc-700 dark:text-[#9F9FA9] text-xs font-medium border border-violet-200/80 dark:border-[#2A2A30] hover:border-[#7F22FE]/50 dark:hover:border-[#8E51FF]/60 hover:text-[#7F22FE] dark:hover:text-[#FFFFFF] transition"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F4F6FA] dark:bg-[#05070D] text-[#51607A] dark:text-[#93A1B8] text-xs font-medium border border-[#D3DBE7] dark:border-[#22304A] hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] hover:text-[#1C4FC9] dark:hover:text-[#EEF2F8] transition"
                   >
                     {skill}
                   </span>

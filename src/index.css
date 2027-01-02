@@ -27,11 +27,38 @@ body {
   overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
   font-style: normal;
-  background-color: #faf9fc;
-  color: #18181b;
+  background-color: #f4f6fa;
+  color: #0e1626;
 }
 
 html.dark body {
-  background-color: #09090b;
-  color: #ffffff;
+  background-color: #05070d;
+  color: #eef2f8;
+}
+
+.starfield-bg {
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgba(238, 242, 248, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 22% 72%, rgba(127, 178, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 34% 28%, rgba(238, 242, 248, 0.4), transparent),
+    radial-gradient(1px 1px at 47% 84%, rgba(192, 202, 217, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 58% 16%, rgba(127, 178, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 71% 62%, rgba(238, 242, 248, 0.45), transparent),
+    radial-gradient(1px 1px at 84% 24%, rgba(192, 202, 217, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 92% 78%, rgba(127, 178, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 14% 48%, rgba(238, 242, 248, 0.3), transparent),
+    radial-gradient(1px 1px at 64% 42%, rgba(238, 242, 248, 0.3), transparent);
+  background-size: 460px 360px;
+}
+
+.heading-gradient {
+  background-image: linear-gradient(to bottom, #0e1626 20%, #4a5d82 55%, #2459e0 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .heading-gradient {
+  background-image: linear-gradient(to bottom, #ffffff 20%, #aebbd0 55%, #6fa4ff 100%);
 }

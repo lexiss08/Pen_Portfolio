@@ -42,7 +42,7 @@ function DocumentIcon() {
 function CheckIcon() {
   return (
     <svg
-      className="w-4 h-4 text-[#7F22FE] dark:text-[#8E51FF] shrink-0"
+      className="w-4 h-4 text-[#1C4FC9] dark:text-[#7FB2FF] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -95,53 +95,53 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="bg-[#FAF9FC] dark:bg-[#09090B] border-t border-zinc-200/70 dark:border-[#2A2A30]/70 px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
+      className="bg-[#F4F6FA] dark:bg-[#05070D] border-t border-[#D3DBE7] dark:border-[#22304A] px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
     >
       <div className="max-w-[1400px] mx-auto">
 
         {/* CENTERED SECTION HEADER */}
         <div className="text-center mb-10">
-          <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
+          <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
             MY RECENT WORK
           </p>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
-            Featured <span className="text-[#7F22FE] dark:text-[#8E51FF]">Projects</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0E1626] dark:text-[#EEF2F8]">
+            Featured <span className="inline-block heading-gradient">Projects</span>
           </h2>
 
-          <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm md:text-base mt-3 max-w-2xl mx-auto">
+          <p className="text-[#51607A] dark:text-[#93A1B8] text-sm md:text-base mt-3 max-w-2xl mx-auto">
             Academic and capstone projects showcasing my work in interface
             design, web and mobile development, and problem-solving.
           </p>
         </div>
 
-        {/* FUREVER PAW CARE - COMPACT FEATURED CARD WITH PURPLE TOP BORDER */}
-        <article className="mb-6 bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] border-t-4 border-t-[#7F22FE] rounded-xl p-6 md:p-8 shadow-sm dark:shadow-none">
+        {/* FUREVER PAW CARE - COMPACT FEATURED CARD WITH BLUE TOP BORDER */}
+        <article className="mb-6 bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] border-t-4 border-t-[#2459E0] rounded-xl p-6 md:p-8 shadow-sm dark:shadow-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
             {/* LEFT - DESCRIPTION, ROLE, TECH TAGS, BUTTONS */}
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-[#7F22FE]/10 dark:bg-[#7F22FE]/20 border border-[#7F22FE]/30 text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 rounded-full bg-[#2459E0]/10 dark:bg-[#2459E0]/20 border border-[#2459E0]/30 text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-wider uppercase">
                   {capstoneProject.badge}
                 </span>
 
-                <span className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-[#09090B] border border-zinc-200 dark:border-[#2A2A30] text-zinc-600 dark:text-[#9F9FA9] text-xs font-medium">
+                <span className="px-3 py-1 rounded-full bg-[#F4F6FA] dark:bg-[#05070D] border border-[#D3DBE7] dark:border-[#22304A] text-[#51607A] dark:text-[#93A1B8] text-xs font-medium">
                   {capstoneProject.category}
                 </span>
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
+              <h3 className="text-2xl md:text-3xl font-bold text-[#0E1626] dark:text-[#EEF2F8]">
                 {capstoneProject.title}
               </h3>
 
-              <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm md:text-base leading-relaxed mt-3">
+              <p className="text-[#51607A] dark:text-[#93A1B8] text-sm md:text-base leading-relaxed mt-3">
                 {capstoneProject.description}
               </p>
 
-              <p className="text-xs md:text-sm text-zinc-500 dark:text-[#9F9FA9] mt-4">
+              <p className="text-xs md:text-sm text-[#51607A] dark:text-[#93A1B8] mt-4">
                 Role:{' '}
-                <span className="text-zinc-900 dark:text-[#FFFFFF] font-semibold">
+                <span className="text-[#0E1626] dark:text-[#EEF2F8] font-semibold">
                   {capstoneProject.role}
                 </span>
               </p>
@@ -151,7 +151,7 @@ function Projects() {
                 {capstoneProject.technologies.map((technology) => (
                   <span
                     key={technology}
-                    className="px-3.5 py-1 rounded-full bg-[#F5F2FB] dark:bg-[#09090B] text-[#7F22FE] dark:text-[#8E51FF] text-xs font-medium border border-violet-200/80 dark:border-[#2A2A30]"
+                    className="px-3.5 py-1 rounded-full bg-[#F4F6FA] dark:bg-[#05070D] text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-medium border border-[#D3DBE7] dark:border-[#22304A]"
                   >
                     {technology}
                   </span>
@@ -164,7 +164,7 @@ function Projects() {
                   href={capstoneProject.links.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] text-sm font-semibold transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2459E0] hover:bg-[#1C4FC9] text-[#FFFFFF] text-sm font-semibold transition"
                 >
                   <span>Live Website</span>
                   <ExternalLinkIcon />
@@ -174,7 +174,7 @@ function Projects() {
                   href={capstoneProject.links.adminDashboard}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-100 hover:bg-zinc-200/80 dark:bg-[#09090B] dark:hover:bg-[#1e1e24] border border-zinc-300 dark:border-[#2A2A30] hover:border-[#7F22FE] dark:hover:border-[#8E51FF] text-zinc-900 dark:text-[#FFFFFF] text-sm font-semibold transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F4F6FA] hover:bg-[#E7ECF5] dark:bg-[#05070D] dark:hover:bg-[#11192B] border border-[#D3DBE7] dark:border-[#22304A] hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] text-[#0E1626] dark:text-[#EEF2F8] text-sm font-semibold transition"
                 >
                   <span>Admin Dashboard</span>
                   <ExternalLinkIcon />
@@ -182,7 +182,7 @@ function Projects() {
 
                 <a
                   href="#research"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#7F22FE]/40 dark:border-[#8E51FF]/40 hover:border-[#7F22FE] dark:hover:border-[#8E51FF] hover:bg-[#7F22FE]/10 text-[#7F22FE] dark:text-[#8E51FF] text-sm font-semibold transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#2459E0]/40 dark:border-[#7FB2FF]/40 hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] hover:bg-[#2459E0]/10 text-[#1C4FC9] dark:text-[#7FB2FF] text-sm font-semibold transition"
                 >
                   <DocumentIcon />
                   <span>Research Paper</span>
@@ -192,7 +192,7 @@ function Projects() {
 
             {/* RIGHT - SIX FEATURES IN A TWO-COLUMN GRID */}
             <div className="lg:col-span-6">
-              <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Main Features
               </p>
 
@@ -200,7 +200,7 @@ function Projects() {
                 {capstoneProject.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#F8F6FC] dark:bg-[#09090B] border border-violet-200/70 dark:border-[#2A2A30] text-zinc-800 dark:text-[#FFFFFF] text-sm font-medium"
+                    className="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#F4F6FA] dark:bg-[#05070D] border border-[#D3DBE7] dark:border-[#22304A] text-[#0E1626] dark:text-[#EEF2F8] text-sm font-medium"
                   >
                     <CheckIcon />
                     <span>{feature}</span>
@@ -212,31 +212,31 @@ function Projects() {
           </div>
         </article>
 
-        {/* TWO SMALL SIDE-BY-SIDE CARDS (NO LARGE NUMBER BANNERS) */}
+        {/* COMPACT SIDE-BY-SIDE PROJECT CARDS (NO LARGE NUMBER BANNERS) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {otherProjects.map((project) => (
             <article
               key={project.title}
-              className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] hover:border-[#7F22FE]/50 dark:hover:border-[#8E51FF]/50 rounded-xl p-6 transition flex flex-col justify-between"
+              className="bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] rounded-xl p-6 transition flex flex-col justify-between"
             >
               <div>
-                <span className="inline-block text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.18em] uppercase mb-2">
+                <span className="inline-block text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.18em] uppercase mb-2">
                   {project.category}
                 </span>
 
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
+                <h3 className="text-xl font-bold text-[#0E1626] dark:text-[#EEF2F8]">
                   {project.title}
                 </h3>
 
-                <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm leading-relaxed mt-2.5">
+                <p className="text-[#51607A] dark:text-[#93A1B8] text-sm leading-relaxed mt-2.5">
                   {project.description}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-zinc-200/80 dark:border-[#2A2A30]">
-                <p className="text-xs text-zinc-500 dark:text-[#9F9FA9] mb-3">
+              <div className="mt-5 pt-4 border-t border-[#D3DBE7] dark:border-[#22304A]">
+                <p className="text-xs text-[#51607A] dark:text-[#93A1B8] mb-3">
                   Role:{' '}
-                  <span className="text-zinc-900 dark:text-[#FFFFFF] font-medium">
+                  <span className="text-[#0E1626] dark:text-[#EEF2F8] font-medium">
                     {project.role}
                   </span>
                 </p>
@@ -245,7 +245,7 @@ function Projects() {
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="px-3 py-1 rounded-full bg-[#F5F2FB] dark:bg-[#09090B] text-[#7F22FE] dark:text-[#8E51FF] text-xs font-medium border border-violet-200/80 dark:border-[#2A2A30]"
+                      className="px-3 py-1 rounded-full bg-[#F4F6FA] dark:bg-[#05070D] text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-medium border border-[#D3DBE7] dark:border-[#22304A]"
                     >
                       {technology}
                     </span>

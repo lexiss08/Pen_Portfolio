@@ -11,7 +11,8 @@ import Footer from './components/Footer'
 function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
-    return localStorage.getItem('portfolio-theme') || 'dark'
+    const saved = localStorage.getItem('portfolio-theme')
+    return saved === 'light' || saved === 'dark' ? saved : 'dark'
   })
 
   useEffect(() => {
@@ -29,7 +30,7 @@ function App() {
   }
 
   return (
-    <div className="bg-[#FAF9FC] text-zinc-900 dark:bg-[#09090B] dark:text-[#FFFFFF] font-[Arial,Helvetica,sans-serif] not-italic min-h-screen overflow-x-hidden transition-colors duration-300">
+    <div className="bg-[#F4F6FA] text-[#0E1626] dark:bg-[#05070D] dark:text-[#EEF2F8] font-[Arial,Helvetica,sans-serif] not-italic min-h-screen overflow-x-hidden transition-colors duration-300">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Hero />
       <About />

@@ -90,22 +90,22 @@ function Research() {
   return (
     <section
       id="research"
-      className="bg-gradient-to-b from-[#7F22FE]/[0.08] via-[#F3F0FA] to-[#FAF9FC] dark:from-[#7F22FE]/[0.14] dark:via-[#120D1D] dark:to-[#09090B] border-y border-violet-200/70 dark:border-[#2A2A30] px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
+      className="bg-gradient-to-b from-[#2459E0]/[0.07] via-[#ECF1F8] to-[#F4F6FA] dark:from-[#2459E0]/[0.14] dark:via-[#080E1B] dark:to-[#05070D] border-y border-[#D3DBE7] dark:border-[#22304A] px-6 md:px-10 py-16 md:py-20 transition-colors duration-300"
     >
       <div className="max-w-[1400px] mx-auto">
 
         {/* CENTERED SECTION HEADER */}
         <div className="text-center mb-12">
-          <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
+          <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
             ACADEMIC RESEARCH
           </p>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-[#FFFFFF]">
-            Capstone Research{' '}
-            <span className="text-[#7F22FE] dark:text-[#8E51FF]">Paper</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0E1626] dark:text-[#EEF2F8]">
+            Capstone{' '}
+            <span className="inline-block heading-gradient">Research Paper</span>
           </h2>
 
-          <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm md:text-base mt-3 max-w-2xl mx-auto">
+          <p className="text-[#51607A] dark:text-[#93A1B8] text-sm md:text-base mt-3 max-w-2xl mx-auto">
             Published research study supporting the{' '}
             {researchPaper.associatedSystem} veterinary clinic management
             system.
@@ -115,36 +115,36 @@ function Research() {
         {/* MAIN HIGHLIGHT ROW: PAPER SHEET (LEFT) + PROBLEM/SOLUTION/AUTHORS (RIGHT) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-          {/* LEFT - LIGHT "PAPER" SHEET WITH PURPLE TOP EDGE & OFFSET SHADOW */}
+          {/* LEFT - LIGHT "PAPER" SHEET WITH BLUE TOP EDGE & OFFSET SHADOW */}
           <div className="lg:col-span-7 pr-2.5 pb-2.5">
             <div className="relative">
-              {/* Purple offset shadow */}
+              {/* Soft blue offset shadow */}
               <div
-                className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-xl bg-[#7F22FE]/25 dark:bg-[#7F22FE]/30 border border-[#8E51FF]/35"
+                className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-xl bg-[#2459E0]/20 dark:bg-[#2459E0]/30 border border-[#7FB2FF]/35"
                 aria-hidden="true"
               ></div>
 
               {/* Light academic paper sheet */}
-              <article className="relative bg-[#FFFFFF] text-zinc-900 rounded-xl border border-zinc-200 border-t-4 border-t-[#7F22FE] p-6 md:p-8 shadow-xl">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-200">
-                  <p className="text-xs font-bold tracking-wider uppercase text-[#7F22FE]">
+              <article className="relative bg-[#FFFFFF] text-[#0E1626] rounded-xl border border-[#D3DBE7] border-t-4 border-t-[#2459E0] p-6 md:p-8 shadow-xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D3DBE7]">
+                  <p className="text-xs font-bold tracking-wider uppercase text-[#1C4FC9]">
                     Cognizance Journal of Multidisciplinary Studies
                   </p>
-                  <span className="text-xs font-semibold text-zinc-500">
+                  <span className="text-xs font-semibold text-[#51607A]">
                     Vol. 6, Issue 5 · May 2026
                   </span>
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-zinc-900 leading-snug mt-5">
+                <h3 className="text-xl md:text-2xl font-bold text-[#0E1626] leading-snug mt-5">
                   {researchPaper.title}
                 </h3>
 
                 <div className="mt-5">
-                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 mb-2">
+                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#51607A] mb-2">
                     Abstract
                   </p>
 
-                  <p className="text-zinc-700 text-sm md:text-base leading-relaxed whitespace-pre-line">
+                  <p className="text-[#51607A] text-sm md:text-base leading-relaxed whitespace-pre-line">
                     {displayedAbstract}
                   </p>
 
@@ -152,7 +152,7 @@ function Research() {
                     <button
                       type="button"
                       onClick={() => setExpandAbstract((prev) => !prev)}
-                      className="mt-3 text-sm font-bold text-[#7F22FE] hover:underline transition cursor-pointer"
+                      className="mt-3 text-sm font-bold text-[#1C4FC9] hover:underline transition cursor-pointer"
                     >
                       {expandAbstract ? 'Show Less' : 'Read Full Abstract →'}
                     </button>
@@ -160,13 +160,13 @@ function Research() {
                 </div>
 
                 {/* PAPER DOCUMENT ACTIONS */}
-                <div className="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-zinc-200">
+                <div className="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-[#D3DBE7]">
                   {hasPdf && (
                     <>
                       <button
                         type="button"
                         onClick={() => setShowPdfPreview((prev) => !prev)}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#7F22FE] hover:bg-[#6e1ae0] text-[#FFFFFF] text-xs sm:text-sm font-semibold transition cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2459E0] hover:bg-[#1C4FC9] text-[#FFFFFF] text-xs sm:text-sm font-semibold transition cursor-pointer"
                       >
                         <DocumentIcon />
                         <span>
@@ -177,7 +177,7 @@ function Research() {
                       <a
                         href={researchPaper.pdfPath}
                         download={researchPaper.pdfFileName}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#7F22FE]/40 hover:border-[#7F22FE] hover:bg-[#7F22FE]/10 text-[#7F22FE] text-xs sm:text-sm font-semibold transition"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#2459E0]/40 hover:border-[#1C4FC9] hover:bg-[#2459E0]/10 text-[#1C4FC9] text-xs sm:text-sm font-semibold transition"
                       >
                         <DownloadIcon />
                         <span>Download PDF</span>
@@ -192,7 +192,7 @@ function Research() {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-zinc-800 text-xs sm:text-sm font-semibold transition"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F4F6FA] hover:bg-[#E7ECF5] border border-[#D3DBE7] text-[#0E1626] text-xs sm:text-sm font-semibold transition"
                       >
                         <span>{item.label}</span>
                         <ExternalLinkIcon />
@@ -207,11 +207,11 @@ function Research() {
           <div className="lg:col-span-5 flex flex-col gap-4">
 
             {/* THE PROBLEM CARD */}
-            <div className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-5">
-              <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.2em] uppercase mb-2">
+            <div className="bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] rounded-xl p-5">
+              <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.2em] uppercase mb-2">
                 The Problem
               </p>
-              <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm leading-relaxed">
+              <p className="text-[#51607A] dark:text-[#93A1B8] text-sm leading-relaxed">
                 Paper-based patient records, manual appointment scheduling, and
                 limited client communication create operational delays and make
                 ongoing pet health monitoring difficult in rural veterinary
@@ -220,11 +220,11 @@ function Research() {
             </div>
 
             {/* THE SOLUTION CARD */}
-            <div className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-5">
-              <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.2em] uppercase mb-2">
+            <div className="bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] rounded-xl p-5">
+              <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.2em] uppercase mb-2">
                 The Solution
               </p>
-              <p className="text-zinc-600 dark:text-[#9F9FA9] text-sm leading-relaxed">
+              <p className="text-[#51607A] dark:text-[#93A1B8] text-sm leading-relaxed">
                 One unified web and mobile system combining electronic health
                 records, automated scheduling, pet monitoring, real-time
                 telemedicine, and SMS notifications for faster, proactive care.
@@ -232,8 +232,8 @@ function Research() {
             </div>
 
             {/* AUTHORS CARD WITH INITIALS IN CIRCLES */}
-            <div className="bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-5">
-              <p className="text-[#7F22FE] dark:text-[#8E51FF] text-xs font-bold tracking-[0.2em] uppercase mb-3.5">
+            <div className="bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] rounded-xl p-5">
+              <p className="text-[#1C4FC9] dark:text-[#7FB2FF] text-xs font-bold tracking-[0.2em] uppercase mb-3.5">
                 Authors
               </p>
 
@@ -243,30 +243,30 @@ function Research() {
                     key={author.name}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg border ${
                       author.highlight
-                        ? 'bg-[#7F22FE]/10 border-[#7F22FE]/40 dark:bg-[#7F22FE]/15 dark:border-[#8E51FF]/50'
-                        : 'bg-[#FAF9FC] border-zinc-200 dark:bg-[#09090B] dark:border-[#2A2A30]'
+                        ? 'bg-[#2459E0]/10 border-[#2459E0]/40 dark:bg-[#2459E0]/15 dark:border-[#7FB2FF]/50'
+                        : 'bg-[#F4F6FA] border-[#D3DBE7] dark:bg-[#05070D] dark:border-[#22304A]'
                     }`}
                   >
                     <span
                       className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                         author.highlight
-                          ? 'bg-[#7F22FE] text-[#FFFFFF]'
-                          : 'bg-zinc-200 dark:bg-[#2A2A30] text-zinc-700 dark:text-[#FFFFFF]'
+                          ? 'bg-[#2459E0] text-[#FFFFFF]'
+                          : 'bg-[#D3DBE7] dark:bg-[#22304A] text-[#0E1626] dark:text-[#EEF2F8]'
                       }`}
                     >
                       {getInitials(author.name)}
                     </span>
 
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-zinc-900 dark:text-[#FFFFFF] truncate">
+                      <p className="text-sm font-bold text-[#0E1626] dark:text-[#EEF2F8] truncate">
                         {author.name}
                       </p>
                       {author.role && (
                         <p
                           className={`text-xs ${
                             author.highlight
-                              ? 'text-[#7F22FE] dark:text-[#8E51FF] font-semibold'
-                              : 'text-zinc-500 dark:text-[#9F9FA9]'
+                              ? 'text-[#1C4FC9] dark:text-[#7FB2FF] font-semibold'
+                              : 'text-[#51607A] dark:text-[#93A1B8]'
                           }`}
                         >
                           {author.role}
@@ -283,9 +283,9 @@ function Research() {
 
         {/* INLINE PDF PREVIEWER */}
         {hasPdf && showPdfPreview && (
-          <div className="mt-7 rounded-xl border border-[#7F22FE]/40 bg-white dark:bg-[#151518] overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-[#FAF9FC] dark:bg-[#151518] border-b border-zinc-200 dark:border-[#2A2A30]">
-              <div className="flex items-center gap-2 text-sm text-zinc-900 dark:text-[#FFFFFF] font-semibold">
+          <div className="mt-7 rounded-xl border border-[#2459E0]/40 bg-[#FFFFFF] dark:bg-[#0B111D] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-[#F4F6FA] dark:bg-[#0B111D] border-b border-[#D3DBE7] dark:border-[#22304A]">
+              <div className="flex items-center gap-2 text-sm text-[#0E1626] dark:text-[#EEF2F8] font-semibold">
                 <DocumentIcon />
                 <span className="truncate">{researchPaper.pdfFileName}</span>
               </div>
@@ -295,14 +295,14 @@ function Research() {
                   href={researchPaper.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#7F22FE] dark:text-[#8E51FF] hover:underline font-semibold"
+                  className="text-[#1C4FC9] dark:text-[#7FB2FF] hover:underline font-semibold"
                 >
                   Open Fullscreen ↗
                 </a>
                 <button
                   type="button"
                   onClick={() => setShowPdfPreview(false)}
-                  className="px-2.5 py-1 rounded-md bg-zinc-200 hover:bg-zinc-300 dark:bg-[#2A2A30] dark:hover:bg-zinc-700 text-zinc-800 dark:text-[#FFFFFF] transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-md bg-[#D3DBE7] hover:bg-[#c3cddc] dark:bg-[#22304A] dark:hover:bg-[#2c3d5e] text-[#0E1626] dark:text-[#EEF2F8] transition cursor-pointer"
                 >
                   Close
                 </button>
@@ -312,7 +312,7 @@ function Research() {
             <iframe
               src={researchPaper.pdfPath}
               title={researchPaper.title}
-              className="w-full h-[520px] md:h-[640px] bg-white dark:bg-[#09090B]"
+              className="w-full h-[520px] md:h-[640px] bg-[#FFFFFF] dark:bg-[#05070D]"
             />
           </div>
         )}
@@ -320,7 +320,7 @@ function Research() {
         {/* KEYWORDS AS PILLS */}
         {researchPaper.keywords.length > 0 && (
           <div className="mt-8">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 dark:text-[#9F9FA9] mb-3 text-center">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#51607A] dark:text-[#93A1B8] mb-3 text-center">
               Keywords
             </p>
 
@@ -328,7 +328,7 @@ function Research() {
               {researchPaper.keywords.map((keyword) => (
                 <span
                   key={keyword}
-                  className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151518] text-zinc-700 dark:text-[#FFFFFF] text-xs font-medium border border-zinc-200 dark:border-[#2A2A30]"
+                  className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#0B111D] text-[#0E1626] dark:text-[#EEF2F8] text-xs font-medium border border-[#D3DBE7] dark:border-[#22304A]"
                 >
                   {keyword}
                 </span>
@@ -338,9 +338,9 @@ function Research() {
         )}
 
         {/* PUBLICATION DETAILS & INDEXED COPIES */}
-        <div className="mt-6 bg-white dark:bg-[#151518] border border-zinc-200 dark:border-[#2A2A30] rounded-xl p-6">
+        <div className="mt-6 bg-[#FFFFFF] dark:bg-[#0B111D] border border-[#D3DBE7] dark:border-[#22304A] rounded-xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#7F22FE] dark:text-[#8E51FF]">
+            <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#1C4FC9] dark:text-[#7FB2FF]">
               Publication Details
             </h4>
 
@@ -352,7 +352,7 @@ function Research() {
                     href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FB] dark:bg-[#09090B] border border-violet-200/80 dark:border-[#2A2A30] hover:border-[#7F22FE] dark:hover:border-[#8E51FF] text-zinc-700 dark:text-[#9F9FA9] hover:text-[#7F22FE] dark:hover:text-[#FFFFFF] text-xs font-medium transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6FA] dark:bg-[#05070D] border border-[#D3DBE7] dark:border-[#22304A] hover:border-[#1C4FC9] dark:hover:border-[#7FB2FF] text-[#51607A] dark:text-[#93A1B8] hover:text-[#1C4FC9] dark:hover:text-[#EEF2F8] text-xs font-medium transition"
                   >
                     <span>{repo.label}</span>
                     <ExternalLinkIcon />
@@ -366,18 +366,18 @@ function Research() {
             {researchPaper.details.map((item) => (
               <div
                 key={item.label}
-                className="p-3.5 rounded-lg bg-[#FAF9FC] dark:bg-[#09090B] border border-zinc-200/80 dark:border-[#2A2A30]"
+                className="p-3.5 rounded-lg bg-[#F4F6FA] dark:bg-[#05070D] border border-[#D3DBE7] dark:border-[#22304A]"
               >
-                <dt className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#9F9FA9]">
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-[#51607A] dark:text-[#93A1B8]">
                   {item.label}
                 </dt>
-                <dd className="text-sm text-zinc-900 dark:text-[#FFFFFF] mt-1 leading-relaxed break-words">
+                <dd className="text-sm text-[#0E1626] dark:text-[#EEF2F8] mt-1 leading-relaxed break-words">
                   {item.href ? (
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#7F22FE] dark:text-[#8E51FF] hover:underline underline-offset-4 transition"
+                      className="text-[#1C4FC9] dark:text-[#7FB2FF] hover:underline underline-offset-4 transition"
                     >
                       {item.value}
                     </a>
